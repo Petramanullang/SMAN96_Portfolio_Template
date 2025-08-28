@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Portfolio - Creative Developer</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Custom CSS -->
+    <style>
+      :root {
+        --primary-color: #667eea;
+        --secondary-color: #764ba2;
+        --dark-color: #2d3748;
+        --light-color: #f7fafc;
+        --accent-color: #ff6b6b;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+        color: var(--dark-color);
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .hero-section {
+        background: linear-gradient(
+          135deg,
+          var(--primary-color) 0%,
+          var(--secondary-color) 100%
+        );
+        color: white;
+        padding: 120px 0 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.3;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+        opacity: 0.9;
+        margin-bottom: 2rem;
+      }
+
+      .btn-custom {
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+      }
+
+      .btn-primary-custom {
+        background: white;
+        color: var(--primary-color);
+        border: 2px solid white;
+      }
+
+      .btn-primary-custom:hover {
+        background: transparent;
+        color: black;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-outline-custom {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+
+      .btn-outline-custom:hover {
+        background: white;
+        color: var(--primary-color);
+        transform: translateY(-2px);
+      }
+
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        text-align: center;
+      }
+
+      .section-subtitle {
+        font-size: 1.1rem;
+        color: #6c757d;
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .about-img {
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .skill-card {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border: none;
+        height: 100%;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .skill-icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .project-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border: none;
+        height: 100%;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .project-img {
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .contact-info {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border: none;
+        height: 100%;
+      }
+
+      .contact-info:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .contact-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .footer {
+        background: var(--dark-color);
+        color: white;
+        padding: 2rem 0;
+      }
+
+      .social-links a {
+        color: white;
+        font-size: 1.5rem;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+      }
+
+      .social-links a:hover {
+        color: var(--accent-color);
+        transform: translateY(-3px);
+      }
+
+      .navbar {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .progress {
+        height: 8px;
+        border-radius: 10px;
+        background: #e9ecef;
+      }
+
+      .progress-bar {
+        background: linear-gradient(
+          90deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        border-radius: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .hero-title {
+          font-size: 2.5rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#home">
+          <i class="fas fa-code me-2"></i>Portfolio
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center hero-content mt-5 mb-5">
+          <div class="col-lg-6">
+            <h1 class="hero-title">
+              Hi, I'm
+              <span class="text-warning">Ari Putra Frederick Leluly</span>
+            </h1>
+            <p class="hero-subtitle">Web Developer | Linux Anthusiast</p>
+            <div class="d-flex gap-3 flex-wrap">
+              <a href="#projects" class="btn btn-custom btn-primary-custom"
+                >View My Work</a
+              >
+              <a href="#contact" class="btn btn-custom btn-outline-custom"
+                >Get In Touch</a
+              >
+            </div>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img
+              src="https://placehold.co/400x400"
+              alt="Profile"
+              class="img-fluid rounded-circle"
+              style="
+                max-width: 300px;
+                border: 5px solid rgba(255, 255, 255, 0.3);
+              " />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Get to know me better</p>
+          </div>
+        </div>
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4">
+            <img
+              src="https://placehold.co/500x400"
+              alt="About Me"
+              class="img-fluid about-img" />
+          </div>
+          <div class="col-lg-6">
+            <h3 class="mb-4">Passionate Developer with Creative Vision</h3>
+            <p class="lead mb-4">
+              I'm a dedicated developer who loves creating beautiful,
+              functional, and user-friendly websites and applications. With
+              years of experience in web development, I specialize in modern
+              technologies and best practices.
+            </p>
+            <p class="mb-4">
+              My journey in tech started with curiosity and has evolved into a
+              passion for solving complex problems through elegant code. I
+              believe in writing clean, maintainable code that not only works
+              perfectly but also provides an excellent user experience.
+            </p>
+            <div class="row">
+              <div class="col-6">
+                <h5 class="text-primary">5+</h5>
+                <p>Years Experience</p>
+              </div>
+              <div class="col-6">
+                <h5 class="text-primary">50+</h5>
+                <p>Projects Completed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <svg
+      width="100%"
+      height="100%"
+      id="svg"
+      viewBox="0 0 1440 390"
+      xmlns="http://www.w3.org/2000/svg"
+      class="transition duration-300 ease-in-out delay-150">
+      <path
+        d="M 0,400 L 0,100 C 108.90909090909093,114.25837320574162 217.81818181818187,128.51674641148324 314,137 C 410.18181818181813,145.48325358851676 493.6363636363636,148.19138755980862 590,129 C 686.3636363636364,109.80861244019138 795.6363636363636,68.71770334928229 891,52 C 986.3636363636364,35.282296650717704 1067.8181818181818,42.9377990430622 1157,55 C 1246.1818181818182,67.0622009569378 1343.090909090909,83.5311004784689 1440,100 L 1440,400 L 0,400 Z"
+        stroke="none"
+        stroke-width="0"
+        fill="#ff0080"
+        fill-opacity="0.53"
+        class="transition-all duration-300 ease-in-out delay-150 path-0"></path>
+      <path
+        d="M 0,400 L 0,233 C 68.08612440191388,240.38755980861242 136.17224880382776,247.77511961722487 243,245 C 349.82775119617224,242.22488038277513 495.3971291866029,229.28708133971293 598,219 C 700.6028708133971,208.71291866028707 760.2392344497607,201.07655502392345 855,205 C 949.7607655502393,208.92344497607655 1079.6459330143541,224.4066985645933 1183,231 C 1286.3540669856459,237.5933014354067 1363.1770334928228,235.29665071770336 1440,233 L 1440,400 L 0,400 Z"
+        stroke="none"
+        stroke-width="0"
+        fill="#ff0080"
+        fill-opacity="1"
+        class="transition-all duration-300 ease-in-out delay-150 path-1"></path>
+    </svg>
+    <svg
+      width="100%"
+      height="100%"
+      id="svg"
+      viewBox="0 0 1440 390"
+      xmlns="http://www.w3.org/2000/svg"
+      class="transition duration-300 ease-in-out delay-150">
+      <path
+        d="M 0,400 L 0,100 C 92.36363636363635,117.49282296650718 184.7272727272727,134.98564593301435 274,134 C 363.2727272727273,133.01435406698565 449.4545454545456,113.55023923444975 541,99 C 632.5454545454544,84.44976076555025 729.4545454545453,74.81339712918663 840,89 C 950.5454545454547,103.18660287081337 1074.7272727272727,141.19617224880383 1177,147 C 1279.2727272727273,152.80382775119617 1359.6363636363635,126.40191387559808 1440,100 L 1440,400 L 0,400 Z"
+        stroke="none"
+        stroke-width="0"
+        fill="#ff0080"
+        fill-opacity="0.53"
+        class="transition-all duration-300 ease-in-out delay-150 path-0"
+        transform="rotate(-180 720 200)"></path>
+      <path
+        d="M 0,400 L 0,233 C 110.54545454545456,248.58851674641147 221.09090909090912,264.17703349282294 328,252 C 434.9090909090909,239.82296650717703 538.1818181818181,199.8803827751196 610,200 C 681.8181818181819,200.1196172248804 722.1818181818182,240.30143540669854 815,259 C 907.8181818181818,277.69856459330146 1053.090909090909,274.9138755980861 1166,267 C 1278.909090909091,259.0861244019139 1359.4545454545455,246.04306220095694 1440,233 L 1440,400 L 0,400 Z"
+        stroke="none"
+        stroke-width="0"
+        fill="#ff0080"
+        fill-opacity="1"
+        class="transition-all duration-300 ease-in-out delay-150 path-1"
+        transform="rotate(-180 720 200)"></path>
+    </svg>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h2 class="section-title">My Skills</h2>
+            <p class="section-subtitle">Expertise and capabilities</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="card skill-card">
+              <div class="card-body">
+                <i class="fas fa-camera skill-icon"></i>
+                <h5 class="card-title">Photography</h5>
+                <p class="card-text">
+                  Portrait, landscape, and event photography
+                </p>
+                <div class="progress mt-3">
+                  <div class="progress-bar" style="width: 95%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="card skill-card">
+              <div class="card-body">
+                <i class="fas fa-edit skill-icon"></i>
+                <h5 class="card-title">Photo Editing</h5>
+                <p class="card-text">Adobe Photoshop and Lightroom expertise</p>
+                <div class="progress mt-3">
+                  <div class="progress-bar" style="width: 90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="card skill-card">
+              <div class="card-body">
+                <i class="fas fa-video skill-icon"></i>
+                <h5 class="card-title">Videography</h5>
+                <p class="card-text">Video production and editing skills</p>
+                <div class="progress mt-3">
+                  <div class="progress-bar" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="card skill-card">
+              <div class="card-body">
+                <i class="fas fa-lightbulb skill-icon"></i>
+                <h5 class="card-title">Lighting</h5>
+                <p class="card-text">Studio and natural lighting techniques</p>
+                <div class="progress mt-3">
+                  <div class="progress-bar" style="width: 80%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section-padding bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h2 class="section-title">My Projects</h2>
+            <p class="section-subtitle">Some of my recent work</p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <div class="card project-card">
+              <img
+                src="https://placehold.co/400x200"
+                class="card-img-top project-img"
+                alt="Project 1" />
+              <div class="card-body">
+                <h5 class="card-title">E-Commerce Platform</h5>
+                <p class="card-text">
+                  A modern e-commerce website built with React and Node.js,
+                  featuring user authentication, payment processing, and admin
+                  dashboard.
+                </p>
+                <div class="d-flex gap-2 mb-3">
+                  <span class="badge bg-primary">React</span>
+                  <span class="badge bg-secondary">Node.js</span>
+                  <span class="badge bg-info">MongoDB</span>
+                </div>
+                <a href="#" class="btn btn-outline-primary">View Project</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="card project-card">
+              <img
+                src="https://placehold.co/400x200"
+                class="card-img-top project-img"
+                alt="Project 2" />
+              <div class="card-body">
+                <h5 class="card-title">Task Management App</h5>
+                <p class="card-text">
+                  A collaborative task management application with real-time
+                  updates, drag-and-drop functionality, and team collaboration
+                  features.
+                </p>
+                <div class="d-flex gap-2 mb-3">
+                  <span class="badge bg-primary">Vue.js</span>
+                  <span class="badge bg-secondary">Firebase</span>
+                  <span class="badge bg-info">Tailwind CSS</span>
+                </div>
+                <a href="#" class="btn btn-outline-primary">View Project</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="card project-card">
+              <img
+                src="https://placehold.co/400x200"
+                class="card-img-top project-img"
+                alt="Project 3" />
+              <div class="card-body">
+                <h5 class="card-title">Portfolio Website</h5>
+                <p class="card-text">
+                  A responsive portfolio website showcasing creative work with
+                  smooth animations, contact forms, and modern design
+                  principles.
+                </p>
+                <div class="d-flex gap-2 mb-3">
+                  <span class="badge bg-primary">HTML5</span>
+                  <span class="badge bg-secondary">CSS3</span>
+                  <span class="badge bg-info">JavaScript</span>
+                </div>
+                <a href="#" class="btn btn-outline-primary">View Project</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">
+              Let's work together on your next project
+            </p>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card contact-info">
+              <div class="card-body">
+                <i class="fas fa-envelope contact-icon"></i>
+                <h5 class="card-title">Email</h5>
+                <p class="card-text">ari.putra.frederick.leluly@gmail.com</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card contact-info">
+              <div class="card-body">
+                <i class="fas fa-phone contact-icon"></i>
+                <h5 class="card-title">Phone</h5>
+                <p class="card-text">+1 (555) 123-4567</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card contact-info">
+              <div class="card-body">
+                <i class="fas fa-map-marker-alt contact-icon"></i>
+                <h5 class="card-title">Location</h5>
+                <p class="card-text">Jl. Raya Cikarang, Bekasi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mt-5">
+          <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg border-0 rounded-4">
+              <div class="card-body p-5">
+                <h3 class="card-title text-center mb-4 fw-bold text-primary">
+                  Contact Me
+                </h3>
+                <p class="text-center text-muted mb-4">
+                  Feel free to reach out by filling the form below.
+                </p>
+                <form>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <div class="form-floating">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="contactName"
+                          placeholder="Your Name"
+                          required />
+                        <label for="contactName">Your Name</label>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-floating">
+                        <input
+                          type="email"
+                          class="form-control"
+                          id="contactEmail"
+                          placeholder="Your Email"
+                          required />
+                        <label for="contactEmail">Your Email</label>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="form-floating">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="contactSubject"
+                          placeholder="Subject"
+                          required />
+                        <label for="contactSubject">Subject</label>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <div class="form-floating">
+                        <textarea
+                          class="form-control"
+                          id="contactMessage"
+                          placeholder="Your Message"
+                          style="height: 120px"
+                          required></textarea>
+                        <label for="contactMessage">Your Message</label>
+                      </div>
+                    </div>
+                    <div class="col-12 text-center mt-3">
+                      <button
+                        type="submit"
+                        class="btn btn-primary px-5 py-2 rounded-pill shadow-sm">
+                        Send Message
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">
+              &copy; built with <i class="fas fa-heart text-danger"></i> by
+              <a
+                href="https://github.com/ari-putra-frederick-leluly"
+                class="text-white fw-bold"
+                >Ari Putra Frederick Leluly</a
+              >
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <div class="social-links">
+              <a href="#"><i class="fab fa-github"></i></a>
+              <a href="#"><i class="fab fa-linkedin"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"></script>
+
+    <!-- Smooth Scrolling -->
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      // Navbar background on scroll
+      window.addEventListener("scroll", function () {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+          navbar.style.background = "rgba(255, 255, 255, 0.98)";
+        } else {
+          navbar.style.background = "rgba(255, 255, 255, 0.95)";
+        }
+      });
+
+      // Form submission
+      document.querySelector("form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("Thank you for your message! I will get back to you soon.");
+      });
+    </script>
+  </body>
+</html>
